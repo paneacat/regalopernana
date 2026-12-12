@@ -84,20 +84,82 @@ footer{text-align:center;padding:40px 10px 15px;color:#886e5b;font-style:italic;
 <section class="section"><div class="final-card"><div class="eyebrow" style="color:#d1c2a0">Fascicolo ancora aperto</div><h2>Una storia che continua.<br>In ogni stagione.</h2><p>Non serve un'occasione speciale per esserci. La nostra storia continua nei giorni grandi e in quelli qualunque, in tutto quello che ancora ci aspetta.</p><p style="font-size:1.5rem;color:#d1c2a0">Tata & Nana · dalla stessa parte, sempre.</p><button class="secondary" id="backTop">Torna all'inizio ↑</button></div></section>
 <footer>Un pensiero di Natale, da custodire tutto l'anno.<br>Un archivio privato di ricordi, risate e cose mai dette.</footer>
 </main>
-<div class="musicbar"><span id="musicStatus">♫ Scegli la vostra canzone</span><button id="barToggle" aria-label="Play o pausa">▶</button></div>
-<audio id="audio" loop></audio>
+<div class="musicbar"><span id="musicStatus">♫ Napule è · Pino Daniele</span><button id="barToggle" aria-label="Metti in pausa la musica">▶</button></div>
+<audio id="audio" src="assets/napule-e.mp3" preload="auto" loop></audio>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ingrandita"><button id="closeLightbox" aria-label="Chiudi">×</button><img id="lightboxImg" alt=""></div>
 <script>
-const $=s=>document.querySelector(s),audio=$('#audio');let playing=false;
-function updateMusic(){$('#musicToggle').textContent=playing?'♫ Musica: on':'♫ Musica: off';$('#barToggle').textContent=playing?'Ⅱ':'▶';}
-function chooseMusic(){const input=document.createElement('input');input.type='file';input.accept='audio/*';input.onchange=e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);$('#musicStatus').textContent='♫ '+f.name;audio.play().then(()=>{playing=true;updateMusic()}).catch(()=>{playing=false;updateMusic()})};input.click()}
-function toggleMusic(){if(!audio.src){chooseMusic();return}if(playing){audio.pause();playing=false;updateMusic()}else{audio.play().then(()=>{playing=true;updateMusic()}).catch(()=>{})}}
-$('#musicToggle').addEventListener('click',toggleMusic);$('#barToggle').addEventListener('click',toggleMusic);
-$('#start').addEventListener('click',()=>{document.querySelector('#indice').scrollIntoView({behavior:'smooth'});if(audio.src)audio.play().then(()=>{playing=true;updateMusic()}).catch(()=>{})});
-$('#backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-document.querySelectorAll('.casefile').forEach(el=>el.addEventListener('click',()=>$('#'+el.dataset.case).classList.toggle('open')));
-document.querySelectorAll('.photo-slot img').forEach(img=>img.addEventListener('click',()=>{$('#lightboxImg').src=img.src;$('#lightboxImg').alt=img.alt;$('#lightbox').classList.add('open')}));
-function closeBox(){$('#lightbox').classList.remove('open')}$('#closeLightbox').addEventListener('click',closeBox);$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeBox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+const $ = selector => document.querySelector(selector);
+const audio = $('#audio');
+const musicButton = $('#barToggle');
+let playing = false;
+
+function updateMusic() {
+  musicButton.textContent = playing ? 'Ⅱ' : '▶';
+  musicButton.setAttribute('aria-label', playing ? 'Metti in pausa la musica' : 'Riprendi la musica');
+}
+
+async function startExperience() {
+  // Il tocco sul pulsante avvia sia l'archivio sia la musica:
+  // i browser mobili bloccano l'audio automatico prima di un'interazione.
+  $('#indice').scrollIntoView({ behavior: 'smooth' });
+  try {
+    await audio.play();
+    playing = true;
+  } catch (error) {
+    playing = false;
+    $('#musicStatus').textContent = '♫ Tocca ▶ per ascoltare Napule è';
+  }
+  updateMusic();
+}
+
+async function toggleMusic() {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      playing = true;
+    } catch (error) {
+      playing = false;
+    }
+  } else {
+    audio.pause();
+    playing = false;
+  }
+  updateMusic();
+}
+
+$('#start').addEventListener('click', startExperience);
+musicButton.addEventListener('click', toggleMusic);
+
+audio.addEventListener('play', () => { playing = true; updateMusic(); });
+audio.addEventListener('pause', () => { playing = false; updateMusic(); });
+
+$('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+document.querySelectorAll('.casefile').forEach(element => {
+  element.addEventListener('click', () => {
+    $('#' + element.dataset.case).classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.photo-slot img').forEach(img => {
+  img.addEventListener('click', () => {
+    $('#lightboxImg').src = img.src;
+    $('#lightboxImg').alt = img.alt;
+    $('#lightbox').classList.add('open');
+  });
+});
+
+function closeBox() {
+  $('#lightbox').classList.remove('open');
+}
+$('#closeLightbox').addEventListener('click', closeBox);
+$('#lightbox').addEventListener('click', event => {
+  if (event.target.id === 'lightbox') closeBox();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeBox();
+});
+
 updateMusic();
 </script>
 </body></html>
