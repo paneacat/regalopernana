@@ -73,6 +73,93 @@ footer{text-align:center;padding:40px 10px 15px;color:#886e5b;font-style:italic;
   padding-top: 55px;
   padding-bottom: 35px;
 }
+
+  
+/* ✨ ATMOSFERA NATALIZIA TATA & NANA */
+
+/* Sfondo con luce invernale */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffdf5 0%, transparent 65%),
+    #e9e7dc;
+}
+
+/* Piccoli fiocchi di neve sullo sfondo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .35;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 75% 30%, #fff 99%, transparent),
+    radial-gradient(3px 3px at 42% 65%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 88% 82%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 25% 90%, #fff 99%, transparent);
+  background-size: 220px 240px;
+}
+
+/* Copertina più calda e preziosa */
+.hero-card {
+  border: 3px double #b59b70;
+  background:
+    radial-gradient(ellipse at top, #fffdf5, transparent 75%),
+    rgba(244,240,231,.97);
+  box-shadow:
+    0 15px 40px rgba(45,54,43,.12),
+    0 0 0 7px rgba(181,155,112,.09);
+}
+
+/* Lucine decorative */
+.hero::before {
+  content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #b59b70;
+  font-size: 1.1rem;
+  letter-spacing: .45em;
+  animation: christmasGlow 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes christmasGlow {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+/* Decorazione natalizia sul pulsante */
+.primary {
+  background: linear-gradient(135deg, #526b52, #344b3b);
+  border: 1px solid #b59b70;
+  box-shadow:
+    0 5px 0 #344b3b,
+    0 0 16px rgba(181,155,112,.18);
+}
+
+/* Piccoli dettagli dorati nelle sezioni */
+.section-head .kicker {
+  color: #a58a5d;
+}
+
+/* Cornici fotografiche più calde */
+.photo-slot {
+  border: 1px solid rgba(181,155,112,.4);
+}
+
+/* Mobile */
+@media(max-width:640px) {
+  .hero::before {
+    font-size: .85rem;
+    letter-spacing: .2em;
+    top: 15px;
+  }
+}
+  
 </style>
 </head>
 <body>
