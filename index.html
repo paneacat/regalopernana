@@ -160,6 +160,132 @@ body::after {
   }
 }
   
+/* ===== CHRISTMAS COVER: TATA & NANA ===== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #526b50 0%, #304a3b 58%, #20382d 100%);
+  padding: 90px 20px 75px;
+  min-height: 100vh;
+}
+
+/* Bagliori dorati sul fondale */
+.hero::before {
+  content: "✦       ✧              ✦       ✧";
+  position: absolute;
+  inset: 5% 0 auto;
+  text-align: center;
+  color: #d7bd85;
+  font-size: 1.4rem;
+  letter-spacing: 1.2em;
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* Copertina avorio */
+.hero-card {
+  max-width: 700px;
+  padding: clamp(45px, 8vw, 75px) 25px;
+  background: #f6f0e3;
+  border: 2px solid #c5a66f;
+  outline: 1px solid rgba(246,240,227,.55);
+  outline-offset: 9px;
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.28),
+    inset 0 0 0 7px rgba(181,155,112,.12);
+}
+
+/* Ghirlanda */
+.christmas {
+  top: 0;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(85%, 570px);
+  height: 75px;
+  border-bottom: 5px solid #687d54;
+  border-radius: 0 0 50% 50%;
+  font-size: 0;
+}
+
+.christmas::before {
+  content: "🌿  ✦  🌿  ✧  🌿  ✦  🌿";
+  position: absolute;
+  top: 17px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  letter-spacing: .12em;
+}
+
+.christmas::after {
+  content: "✦";
+  position: absolute;
+  bottom: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c9a66c;
+  font-size: 2rem;
+}
+
+/* Titolo più importante */
+.hero h1 {
+  font-size: clamp(4rem, 13vw, 7rem);
+  margin-top: 35px;
+  text-shadow: 0 2px 0 rgba(181,155,112,.15);
+}
+
+/* Timbro come un'etichetta regalo */
+.stamp {
+  border: 1px solid #a68a5b;
+  transform: rotate(-3deg);
+  padding: 12px 18px;
+  background: rgba(181,155,112,.08);
+}
+
+/* Pulsante come un sigillo */
+.hero .primary {
+  padding: 17px 30px;
+  font-size: 1rem;
+  border: 1px solid #c9ad78;
+  background: linear-gradient(135deg,#536b50,#304936);
+  box-shadow: 0 6px 0 #24392c;
+  letter-spacing: .02em;
+}
+
+.hero .primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* Decorazioni dorate */
+.hero-card::before,
+.hero-card::after {
+  color: #b89a60;
+  font-size: 2rem;
+}
+
+/* Mobile */
+@media(max-width:640px) {
+  .hero {
+    padding: 95px 17px 65px;
+  }
+
+  .christmas {
+    width: 90%;
+    height: 65px;
+  }
+
+  .hero-card {
+    padding: 45px 18px;
+  }
+}
+  
+  
 </style>
 </head>
 <body>
